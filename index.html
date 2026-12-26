@@ -3,50 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f7f0e8">
-<title>JUST CLICK ON IT. — Your tiny photobooth</title>
+<meta name="theme-color" content="#fff8ef">
+<title>JUST CLICK ON IT. — Y2K Indie Photobooth</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-:root{--paper:#f7f0e8;--ink:#171717;--pink:#ff65a3;--lime:#d6ff54;--blue:#75d7ff;--orange:#ff895e;--line:#171717}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Space Grotesk',sans-serif}
-button,select{font:inherit}.top{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;border-bottom:2px solid var(--ink);font-weight:700;letter-spacing:-.06em}
-.logo{font-size:clamp(18px,3vw,26px)}.tag{font:11px 'DM Mono',monospace;letter-spacing:.08em}
-.hero{padding:52px 5vw 38px;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
-.kicker{font:12px 'DM Mono',monospace;background:var(--lime);display:inline-block;padding:7px 10px;border:2px solid var(--ink);transform:rotate(-2deg)}
-h1{font-size:clamp(48px,9vw,112px);line-height:.86;letter-spacing:-.09em;margin:22px 0 18px;max-width:750px}
-h1 span{color:var(--pink);text-shadow:3px 3px 0 var(--ink);-webkit-text-stroke:1px var(--ink)}
-.lead{font-size:16px;line-height:1.55;max-width:430px}.hero-art{position:relative;min-height:310px;display:grid;place-items:center}
-.sticker{width:min(78%,300px);background:white;border:3px solid var(--ink);padding:12px;box-shadow:9px 9px 0 var(--ink);transform:rotate(6deg)}
-.sticker-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.fake{aspect-ratio:3/4;background:var(--pink);display:grid;place-items:center;font-size:30px}.fake:nth-child(2){background:var(--blue)}.fake:nth-child(3){background:var(--lime)}.fake:nth-child(4){background:var(--orange)}
-.sticker small{display:block;text-align:center;font:10px 'DM Mono';padding:10px 0 2px}
-.spark{position:absolute;font-size:48px}.s1{top:8%;left:8%;color:var(--orange)}.s2{bottom:4%;right:5%;color:var(--pink)}
-main{padding:10px 5vw 70px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;border-top:2px solid var(--ink);padding-top:20px;margin:15px 0 18px}
-h2{font-size:clamp(27px,4vw,42px);letter-spacing:-.07em;margin:0}.step{font:11px 'DM Mono';background:var(--blue);padding:6px 9px;border:2px solid var(--ink)}
-.templates{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.template{border:2px solid var(--ink);background:white;padding:10px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:.15s}
-.template.active{background:var(--lime);transform:translateY(-3px);box-shadow:7px 7px 0 var(--ink)}
-.tpl-preview{aspect-ratio:4/5;padding:10px;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
-.tpl-preview .mini{width:62%;display:grid;grid-template-columns:1fr 1fr;gap:3px;background:white;padding:5px;border:1px solid}
-.mini i{aspect-ratio:3/4;background:var(--pink)}.mini i:nth-child(2){background:var(--blue)}.mini i:nth-child(3){background:var(--lime)}.mini i:nth-child(4){background:var(--orange)}
-.tpl-preview b{font-size:18px;letter-spacing:-.07em}.tpl-preview small{font:9px 'DM Mono'}
-.tpl-name{display:flex;justify-content:space-between;font-weight:700;font-size:13px;padding:8px 2px 0}
-.studio{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:35px}
-.panel{border:2px solid var(--ink);padding:16px;background:#fff}
-.panel h3{margin:0 0 12px;font-size:22px;letter-spacing:-.06em}
-.camera-wrap{background:#181818;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;position:relative}
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap');
+:root{--paper:#fff8ef;--ink:#17131f;--pink:#ff4fa0;--lime:#d7ff38;--blue:#67d9ff;--orange:#ff8154;--purple:#b69aff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Space Grotesk',sans-serif;overflow-x:hidden}
+button{font:inherit}.top{display:flex;justify-content:space-between;align-items:center;padding:17px 5vw;border-bottom:2px solid var(--ink);font-weight:800;letter-spacing:-.07em;background:var(--paper);position:relative;z-index:2}
+.logo{font:800 clamp(19px,3vw,27px) 'Syne',sans-serif}.logo span{color:var(--pink)}.tag{font:10px 'DM Mono';letter-spacing:.12em;background:var(--lime);padding:8px 10px;border:1.8px solid var(--ink);transform:rotate(1deg)}
+.hero{padding:55px 5vw 45px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;position:relative;background:radial-gradient(circle at 85% 20%,#ffdaeb 0 10%,transparent 10.5%),var(--paper)}
+.kicker{font:11px 'DM Mono';background:var(--lime);display:inline-block;padding:8px 11px;border:2px solid var(--ink);transform:rotate(-2deg);box-shadow:3px 3px 0 var(--ink)}
+h1{font:800 clamp(54px,9.5vw,116px)/.82 'Syne',sans-serif;letter-spacing:-.095em;margin:24px 0 20px;max-width:760px}
+h1 span{color:var(--pink);-webkit-text-stroke:1.5px var(--ink);text-shadow:4px 4px 0 var(--ink)}
+.lead{font-size:16px;line-height:1.6;max-width:430px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.hero-art{position:relative;min-height:340px;display:grid;place-items:center}
+.sticker{width:min(76%,310px);background:#fff;border:3px solid var(--ink);padding:13px;box-shadow:10px 10px 0 var(--ink);transform:rotate(5deg);position:relative}
+.sticker:before{content:"NEW!";position:absolute;right:-23px;top:-22px;background:var(--lime);border:2px solid var(--ink);border-radius:50%;width:62px;height:62px;display:grid;place-items:center;font:800 13px 'Syne';transform:rotate(12deg)}
+.sticker-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.fake{aspect-ratio:3/4;background:var(--pink);display:grid;place-items:center;font-size:32px;border:1.5px solid var(--ink)}.fake:nth-child(2){background:var(--blue)}.fake:nth-child(3){background:var(--lime)}.fake:nth-child(4){background:var(--orange)}
+.sticker small{display:block;text-align:center;font:10px 'DM Mono';padding:12px 0 2px;letter-spacing:.1em}
+.spark{position:absolute;font-size:55px;font-weight:bold;animation:float 3s ease-in-out infinite}.s1{top:2%;left:6%;color:var(--orange)}.s2{bottom:1%;right:5%;color:var(--pink);animation-delay:1s}
+@keyframes float{50%{transform:translateY(-10px) rotate(12deg)}}
+.marquee{overflow:hidden;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);background:var(--lime);padding:10px 0;white-space:nowrap;font:800 15px 'Syne';letter-spacing:.08em}
+.marquee span{display:inline-block;padding-left:20px;animation:scroll 22s linear infinite}@keyframes scroll{to{transform:translateX(-50%)}}
+main{padding:20px 5vw 75px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;border-top:2px solid var(--ink);padding-top:20px;margin:22px 0 20px}
+h2{font:800 clamp(29px,4.5vw,45px) 'Syne';letter-spacing:-.075em;margin:0}.step{font:10px 'DM Mono';background:var(--blue);padding:7px 9px;border:2px solid var(--ink);transform:rotate(1deg)}
+.templates{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.template{border:2px solid var(--ink);background:white;padding:9px;cursor:pointer;box-shadow:5px 5px 0 var(--ink);transition:.18s;text-align:left;color:var(--ink)}
+.template:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:8px 8px 0 var(--ink)}.template.active{background:var(--lime);transform:translateY(-4px);box-shadow:8px 8px 0 var(--ink)}
+.tpl-preview{aspect-ratio:4/4.8;padding:12px;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;position:relative;overflow:hidden;border:1.5px solid var(--ink)}
+.tpl-preview:before{content:"✳";position:absolute;top:8px;right:12px;font-size:24px}.tpl-preview .mini{width:67%;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:white;padding:6px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transform:rotate(-3deg)}
+.mini i{aspect-ratio:3/4;background:var(--pink);border:1px solid #222}.mini i:nth-child(2){background:var(--blue)}.mini i:nth-child(3){background:var(--lime)}.mini i:nth-child(4){background:var(--orange)}
+.tpl-preview b{font:800 clamp(15px,2vw,23px) 'Syne';letter-spacing:-.07em;text-align:center}.tpl-preview small{font:9px 'DM Mono';letter-spacing:.08em;text-align:center}
+.tpl-name{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px;padding:10px 2px 2px}.tpl-name small{font:9px 'DM Mono';opacity:.7}
+.studio{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:42px}
+.panel{border:2px solid var(--ink);padding:17px;background:#fff;box-shadow:6px 6px 0 var(--ink)}
+.panel h3{font:800 25px 'Syne';letter-spacing:-.07em;margin:0 0 13px}
+.camera-wrap{background:#17131f;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;position:relative;border:2px solid var(--ink)}
 video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
-.camera-placeholder{color:white;text-align:center;padding:20px}.camera-placeholder strong{display:block;font-size:24px}
-.countdown{position:absolute;color:white;font-size:100px;font-weight:700;text-shadow:3px 3px #000;display:none}
-.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.btn{border:2px solid var(--ink);background:var(--lime);padding:11px 15px;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
-.btn.dark{background:var(--ink);color:white}.btn.pink{background:var(--pink)}.btn:disabled{opacity:.4;cursor:not-allowed}
-.hint{font:11px 'DM Mono';line-height:1.5;color:#555;margin:10px 0 0}
-.output{display:flex;justify-content:center;align-items:center;min-height:330px;background:#eee9e2;padding:12px}
-canvas{max-width:100%;max-height:480px;width:auto;height:auto;display:none;border:1px solid #ddd;box-shadow:0 4px 15px #0002}
-.output-empty{text-align:center;color:#777;font:12px 'DM Mono'}
-.status{font:11px 'DM Mono';margin-top:10px;min-height:16px}
-footer{border-top:2px solid var(--ink);padding:22px 5vw;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:11px 'DM Mono'}
-@media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:38px}.hero-art{min-height:250px}.templates{grid-template-columns:repeat(2,1fr)}.studio{grid-template-columns:1fr}.section-head{align-items:center}.tag{display:none}}
+.camera-placeholder{color:white;text-align:center;padding:20px;font:12px 'DM Mono';line-height:1.8}.camera-placeholder strong{display:block;font:800 25px 'Syne'}
+.countdown{position:absolute;color:white;font:800 100px 'Syne';-webkit-text-stroke:2px var(--ink);text-shadow:5px 5px 0 var(--pink);display:none}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.btn{border:2px solid var(--ink);background:var(--lime);padding:11px 15px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:.15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}.btn.dark{background:var(--ink);color:white}.btn.pink{background:var(--pink)}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.hint{font:10px 'DM Mono';line-height:1.6;color:#5e5863;margin:11px 0 0}
+.output{display:flex;justify-content:center;align-items:center;min-height:330px;background:repeating-linear-gradient(45deg,#f5edf3,#f5edf3 8px,#eee5ed 8px,#eee5ed 16px);padding:15px;border:2px dashed #b5a9b7}
+canvas{max-width:100%;max-height:480px;width:auto;height:auto;display:none;border:1px solid #ddd;box-shadow:0 7px 18px #0003}
+.output-empty{text-align:center;color:#625967;font:11px 'DM Mono';line-height:1.8}
+.status{font:10px 'DM Mono';margin-top:10px;min-height:16px}
+footer{border-top:2px solid var(--ink);padding:23px 5vw;background:var(--lime);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:10px 'DM Mono';letter-spacing:.06em}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:38px}.hero-art{min-height:280px}.templates{grid-template-columns:repeat(2,1fr);gap:12px}.studio{grid-template-columns:1fr}.section-head{align-items:center}.tag{display:none}.lead{font-size:14px}}
 </style>
 </head>
 <body>
@@ -55,15 +60,16 @@ footer{border-top:2px solid var(--ink);padding:22px 5vw;display:flex;justify-con
  <div><span class="kicker">YOUR MOMENTS, YOUR RULES ✷</span><h1>Little moments,<br><span>big memories.</span></h1><p class="lead">A tiny photobooth right in your browser. Pick a frame, strike a pose, and keep the memory.</p></div>
  <div class="hero-art"><span class="spark s1">✳</span><div class="sticker"><div class="sticker-grid"><div class="fake">♡</div><div class="fake">✿</div><div class="fake">★</div><div class="fake">☻</div></div><small>GOOD TIMES · 2026 · JUST CLICK</small></div><span class="spark s2">✷</span></div>
 </section>
+<div class="marquee"><span>✳ PICK A FRAME　✳ STRIKE A POSE　✳ MAKE A MEMORY　✳ PICK A FRAME　✳ STRIKE A POSE　✳ MAKE A MEMORY　✳ </span><span>✳ PICK A FRAME　✳ STRIKE A POSE　✳ MAKE A MEMORY　✳ PICK A FRAME　✳ STRIKE A POSE　✳ MAKE A MEMORY　✳ </span></div>
 <main>
  <div class="section-head"><h2>01. Pick your vibe</h2><span class="step">CHOOSE A FRAME ↓</span></div>
  <div class="templates" id="templates">
-  <button class="template active" data-theme="pop"><div class="tpl-preview" style="background:#ff65a3"><b>POP!</b><div class="mini"><i></i><i></i><i></i><i></i></div><small>JUST BE YOU</small></div><div class="tpl-name"><span>POP STAR</span><span>✳</span></div></button>
-  <button class="template" data-theme="acid"><div class="tpl-preview" style="background:#d6ff54"><b>GOOD 4 U</b><div class="mini"><i></i><i></i><i></i><i></i></div><small>NO BAD DAYS</small></div><div class="tpl-name"><span>ACID CLUB</span><span>★</span></div></button>
-  <button class="template" data-theme="blue"><div class="tpl-preview" style="background:#75d7ff"><b>4EVER</b><div class="mini"><i></i><i></i><i></i><i></i></div><small>BESTIES CLUB</small></div><div class="tpl-name"><span>BLUE HOUR</span><span>♡</span></div></button>
-  <button class="template" data-theme="orange"><div class="tpl-preview" style="background:#ff895e"><b>HOT STUFF</b><div class="mini"><i></i><i></i><i></i><i></i></div><small>MADE OF SUNSHINE</small></div><div class="tpl-name"><span>ORANGE POP</span><span>✷</span></div></button>
-  <button class="template" data-theme="lavender"><div class="tpl-preview" style="background:#c9b5ff"><b>MOOD.</b><div class="mini"><i></i><i></i><i></i><i></i></div><small>KEEP THIS DAY</small></div><div class="tpl-name"><span>SOFT CHAOS</span><span>☻</span></div></button>
-  <button class="template" data-theme="mono"><div class="tpl-preview" style="background:#eee"><b>THE USUAL</b><div class="mini"><i></i><i></i><i></i><i></i></div><small>PHOTO CLUB</small></div><div class="tpl-name"><span>MONO CLUB</span><span>✦</span></div></button>
+  <button class="template active" data-theme="pop"><div class="tpl-preview" style="background:#ff65a3"><b>POP<br>STAR!</b><div class="mini"><i></i><i></i><i></i><i></i></div><small>YOU LOOK SO GOOD</small></div><div class="tpl-name"><span>01 / POP STAR</span><small>♡ PINK</small></div></button>
+  <button class="template" data-theme="acid"><div class="tpl-preview" style="background:#d7ff38"><b>GOOD<br>4 U!</b><div class="mini"><i></i><i></i><i></i><i></i></div><small>NO BAD DAYS CLUB</small></div><div class="tpl-name"><span>02 / ACID CLUB</span><small>✳ LIME</small></div></button>
+  <button class="template" data-theme="blue"><div class="tpl-preview" style="background:#67d9ff"><b>4EVER<br>& ALWAYS</b><div class="mini"><i></i><i></i><i></i><i></i></div><small>BESTIES ONLY</small></div><div class="tpl-name"><span>03 / BLUE HOUR</span><small>★ BLUE</small></div></button>
+  <button class="template" data-theme="orange"><div class="tpl-preview" style="background:#ff8154"><b>HOT<br>STUFF!</b><div class="mini"><i></i><i></i><i></i><i></i></div><small>MAIN CHARACTER</small></div><div class="tpl-name"><span>04 / ORANGE POP</span><small>✷ ORANGE</small></div></button>
+  <button class="template" data-theme="lavender"><div class="tpl-preview" style="background:#b69aff"><b>MOOD.<br>BOARD</b><div class="mini"><i></i><i></i><i></i><i></i></div><small>KEEP THIS DAY</small></div><div class="tpl-name"><span>05 / SOFT CHAOS</span><small>☻ LILAC</small></div></button>
+  <button class="template" data-theme="mono"><div class="tpl-preview" style="background:#eee9df"><b>THE<br>USUAL.</b><div class="mini"><i></i><i></i><i></i><i></i></div><small>PHOTO CLUB 001</small></div><div class="tpl-name"><span>06 / MONO CLUB</span><small>✦ B&W</small></div></button>
  </div>
  <div class="studio">
   <section class="panel"><h3>02. Get camera-ready</h3><div class="camera-wrap"><video id="video" autoplay playsinline muted style="display:none"></video><div class="camera-placeholder" id="placeholder"><strong>Ready when you are.</strong><br>Allow camera access to start.</div><div class="countdown" id="countdown">3</div></div>
@@ -82,7 +88,7 @@ const video=document.getElementById('video'), placeholder=document.getElementByI
 const startCamera=document.getElementById('startCamera'), startShoot=document.getElementById('startShoot'), countdown=document.getElementById('countdown'), statusEl=document.getElementById('status'), empty=document.getElementById('empty');
 const download=document.getElementById('download'), printBtn=document.getElementById('print'), retake=document.getElementById('retake');
 let stream=null, shots=[], selected='pop', busy=false;
-const themes={pop:{bg:'#ff65a3',ink:'#171717',title:'POP STAR',sub:'JUST BE YOU'},acid:{bg:'#d6ff54',ink:'#171717',title:'GOOD 4 U',sub:'NO BAD DAYS'},blue:{bg:'#75d7ff',ink:'#171717',title:'4EVER',sub:'BESTIES CLUB'},orange:{bg:'#ff895e',ink:'#171717',title:'HOT STUFF',sub:'MADE OF SUNSHINE'},lavender:{bg:'#c9b5ff',ink:'#171717',title:'MOOD.',sub:'KEEP THIS DAY'},mono:{bg:'#eeeeee',ink:'#171717',title:'THE USUAL',sub:'PHOTO CLUB'}};
+const themes={pop:{bg:'#ff65a3',ink:'#17131f',title:'POP STAR!',sub:'YOU LOOK SO GOOD',accent:'#fff8ef'},acid:{bg:'#d7ff38',ink:'#17131f',title:'GOOD 4 U!',sub:'NO BAD DAYS CLUB',accent:'#ff4fa0'},blue:{bg:'#67d9ff',ink:'#17131f',title:'4EVER & ALWAYS',sub:'BESTIES ONLY',accent:'#fff8ef'},orange:{bg:'#ff8154',ink:'#17131f',title:'HOT STUFF!',sub:'MAIN CHARACTER ENERGY',accent:'#d7ff38'},lavender:{bg:'#b69aff',ink:'#17131f',title:'MOOD. BOARD',sub:'KEEP THIS DAY',accent:'#fff8ef'},mono:{bg:'#eee9df',ink:'#17131f',title:'THE USUAL.',sub:'PHOTO CLUB 001',accent:'#17131f'}};
 document.querySelectorAll('.template').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.template').forEach(x=>x.classList.remove('active'));btn.classList.add('active');selected=btn.dataset.theme;if(shots.length===4)renderStrip()}));
 function setStatus(t){statusEl.textContent='STATUS: '+t}
 startCamera.addEventListener('click',async()=>{
@@ -99,13 +105,28 @@ startShoot.addEventListener('click',async()=>{
 });
 function drawCover(img,x,y,w,h){const scale=Math.max(w/img.width,h/img.height),sw=w/scale,sh=h/scale,sx=(img.width-sw)/2,sy=(img.height-sh)/2;ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h)}
 function renderStrip(){
- const t=themes[selected],W=900,pad=55,gap=22,photoW=W-pad*2,photoH=photoW*0.72,top=180,bottom=190;canvas.width=W;canvas.height=top+bottom+photoH*4+gap*3;
+ const t=themes[selected],W=900,pad=64,gap=22,photoW=W-pad*2,photoH=photoW*0.69,top=205,bottom=205;
+ canvas.width=W;canvas.height=top+bottom+photoH*4+gap*3;
  ctx.fillStyle=t.bg;ctx.fillRect(0,0,W,canvas.height);
- ctx.fillStyle=t.ink;ctx.textAlign='center';ctx.font='bold 66px Space Grotesk, sans-serif';ctx.fillText('JUST CLICK ON IT.',W/2,95);
- ctx.font='500 24px DM Mono, monospace';ctx.fillText(t.title+'  ✳  '+t.sub,W/2,140);
- shots.forEach((s,i)=>{let y=top+i*(photoH+gap);ctx.fillStyle='#fff';ctx.fillRect(pad-8,y-8,photoW+16,photoH+16);drawCover(s,pad,y,photoW,photoH);ctx.fillStyle=t.ink;ctx.textAlign='left';ctx.font='bold 23px Space Grotesk';ctx.fillText('0'+(i+1),pad+12,y+photoH-15)});
- ctx.textAlign='center';ctx.font='bold 34px Space Grotesk';ctx.fillText('GOOD TIMES, KEEP FOREVER.',W/2,canvas.height-95);
- ctx.font='20px DM Mono, monospace';ctx.fillText('A LITTLE MEMORY MADE WITH LOVE  ♥',W/2,canvas.height-52);
+ // Graphic header: editorial type + tiny issue marker.
+ ctx.fillStyle=t.ink;ctx.textAlign='center';ctx.font='800 65px Syne, sans-serif';ctx.fillText(t.title,W/2,83);
+ ctx.font='500 23px DM Mono, monospace';ctx.fillText('✳  '+t.sub+'  ✳',W/2,128);
+ ctx.fillStyle=t.accent;ctx.fillRect(250,151,400,4);
+ ctx.font='800 20px Space Grotesk';ctx.fillStyle=t.ink;ctx.fillText('JUST CLICK ON IT.  /  MEMORY NO. 001',W/2,184);
+ shots.forEach((s,i)=>{
+   let y=top+i*(photoH+gap);
+   ctx.save();
+   ctx.fillStyle=t.ink;ctx.fillRect(pad-10,y-10,photoW+20,photoH+20);
+   ctx.fillStyle='#fff';ctx.fillRect(pad-5,y-5,photoW+10,photoH+10);
+   drawCover(s,pad,y,photoW,photoH);
+   ctx.restore();
+   ctx.fillStyle=t.ink;ctx.textAlign='left';ctx.font='800 23px Syne';ctx.fillText('0'+(i+1),pad+12,y+photoH-14);
+   ctx.textAlign='right';ctx.font='500 17px DM Mono';ctx.fillText('CLICK!',W-pad-12,y+photoH-14);
+ });
+ // Footer details and decorative marks.
+ ctx.textAlign='center';ctx.fillStyle=t.ink;ctx.font='800 31px Syne';ctx.fillText('GOOD TIMES, KEEP FOREVER.',W/2,canvas.height-105);
+ ctx.font='500 19px DM Mono';ctx.fillText('A LITTLE MEMORY MADE WITH LOVE  ♥',W/2,canvas.height-65);
+ ctx.font='800 35px Syne';ctx.fillText('✳     ★     ✳',W/2,canvas.height-22);
  canvas.style.display='block';empty.style.display='none';
 }
 download.addEventListener('click',()=>{const a=document.createElement('a');a.download='just-click-on-it-photostrip.jpg';a.href=canvas.toDataURL('image/jpeg',.95);a.click()});
