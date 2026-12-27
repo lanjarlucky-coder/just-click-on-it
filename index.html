@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff8ef">
+<title>JUST CLICK ON IT. — Y2K Indie Photobooth</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap');
+:root{--paper:#fff8ef;--ink:#17131f;--pink:#ff4fa0;--lime:#d7ff38;--blue:#67d9ff;--orange:#ff8154;--purple:#b69aff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Space Grotesk',sans-serif;overflow-x:hidden}
+button{font:inherit}.top{display:flex;justify-content:space-between;align-items:center;padding:17px 5vw;border-bottom:2px solid var(--ink);font-weight:800;letter-spacing:-.07em;background:var(--paper);position:relative;z-index:2}
+.logo{font:800 clamp(19px,3vw,27px) 'Syne',sans-serif}.logo span{color:var(--pink)}.tag{font:10px 'DM Mono';letter-spacing:.12em;background:var(--lime);padding:8px 10px;border:1.8px solid var(--ink);transform:rotate(1deg)}
+.hero{padding:55px 5vw 45px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;position:relative;background:radial-gradient(circle at 85% 20%,#ffdaeb 0 10%,transparent 10.5%),var(--paper)}
+.kicker{font:11px 'DM Mono';background:var(--lime);display:inline-block;padding:8px 11px;border:2px solid var(--ink);transform:rotate(-2deg);box-shadow:3px 3px 0 var(--ink)}
+h1{font:800 clamp(54px,9.5vw,116px)/.82 'Syne',sans-serif;letter-spacing:-.095em;margin:24px 0 20px;max-width:760px}
+h1 span{color:var(--pink);-webkit-text-stroke:1.5px var(--ink);text-shadow:4px 4px 0 var(--ink)}
+.lead{font-size:16px;line-height:1.6;max-width:430px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.hero-art{position:relative;min-height:340px;display:grid;place-items:center}
+.sticker{width:min(76%,310px);background:#fff;border:3px solid var(--ink);padding:13px;box-shadow:10px 10px 0 var(--ink);transform:rotate(5deg);position:relative}
+.sticker:before{content:"NEW!";position:absolute;right:-23px;top:-22px;background:var(--lime);border:2px solid var(--ink);border-radius:50%;width:62px;height:62px;display:grid;place-items:center;font:800 13px 'Syne';transform:rotate(12deg)}
+.sticker-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.fake{aspect-ratio:3/4;background:var(--pink);display:grid;place-items:center;font-size:32px;border:1.5px solid var(--ink)}.fake:nth-child(2){background:var(--blue)}.fake:nth-child(3){background:var(--lime)}.fake:nth-child(4){background:var(--orange)}
+.sticker small{display:block;text-align:center;font:10px 'DM Mono';padding:12px 0 2px;letter-spacing:.1em}
+.spark{position:absolute;font-size:55px;font-weight:bold;animation:float 3s ease-in-out infinite}.s1{top:2%;left:6%;color:var(--orange)}.s2{bottom:1%;right:5%;color:var(--pink);animation-delay:1s}
+@keyframes float{50%{transform:translateY(-10px) rotate(12deg)}}
+.marquee{overflow:hidden;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);background:var(--lime);padding:10px 0;white-space:nowrap;font:800 15px 'Syne';letter-spacing:.08em}
+.marquee span{display:inline-block;padding-left:20px;animation:scroll 22s linear infinite}@keyframes scroll{to{transform:translateX(-50%)}}
+main{padding:20px 5vw 75px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;border-top:2px solid var(--ink);padding-top:20px;margin:22px 0 20px}
+h2{font:800 clamp(29px,4.5vw,45px) 'Syne';letter-spacing:-.075em;margin:0}.step{font:10px 'DM Mono';background:var(--blue);padding:7px 9px;border:2px solid var(--ink);transform:rotate(1deg)}
+.templates{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.template{border:2px solid var(--ink);background:white;padding:9px;cursor:pointer;box-shadow:5px 5px 0 var(--ink);transition:.18s;text-align:left;color:var(--ink)}
+.template:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:8px 8px 0 var(--ink)}.template.active{background:var(--lime);transform:translateY(-4px);box-shadow:8px 8px 0 var(--ink)}
+.tpl-preview{aspect-ratio:4/4.8;padding:12px;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;position:relative;overflow:hidden;border:1.5px solid var(--ink)}
+.tpl-preview:before{content:"✳";position:absolute;top:8px;right:12px;font-size:24px}.tpl-preview[data-style="film"]{background:repeating-linear-gradient(90deg,#242424 0 8px,#f7e9c9 8px 13px)}.tpl-preview[data-style="film"] .mini{background:#f7e9c9;border:4px solid #f7e9c9}.tpl-preview[data-style="newspaper"]{background:#f1eee4!important}.tpl-preview[data-style="newspaper"] b{font-family:Georgia,serif;text-transform:uppercase;border-top:2px solid;border-bottom:2px solid;padding:7px 0}.tpl-preview[data-style="chrome"]{background:linear-gradient(135deg,#e6e6ef,#8d91a8,#fff)!important}.tpl-preview[data-style="scrapbook"]{background:repeating-linear-gradient(45deg,#fff1d6 0 10px,#f7d8e8 10px 20px)!important}.tpl-preview[data-style="minimal"]{background:#f4f0e8!important}.tpl-preview[data-style="minimal"] .mini{box-shadow:none;border:1px solid #222;transform:none}.tpl-preview[data-style="heart"]{background:#ffb6c9!important}.tpl-preview[data-style="ticket"]{background:#f6d56f!important}.tpl-preview[data-style="pixel"]{background:#b7f3dc!important}.tpl-preview[data-style="retro"]{background:repeating-linear-gradient(0deg,#f7c96b 0 8px,#f3a16d 8px 16px)!important}.tpl-preview .mini{width:67%;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:white;padding:6px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transform:rotate(-3deg)}
+.mini i{aspect-ratio:3/4;background:var(--pink);border:1px solid #222}.mini i:nth-child(2){background:var(--blue)}.mini i:nth-child(3){background:var(--lime)}.mini i:nth-child(4){background:var(--orange)}
+.tpl-preview b{font:800 clamp(15px,2vw,23px) 'Syne';letter-spacing:-.07em;text-align:center}.tpl-preview small{font:9px 'DM Mono';letter-spacing:.08em;text-align:center}
+.tpl-name{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px;padding:10px 2px 2px}.tpl-name small{font:9px 'DM Mono';opacity:.7}
+.studio{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:42px}
+.panel{border:2px solid var(--ink);padding:17px;background:#fff;box-shadow:6px 6px 0 var(--ink)}
+.panel h3{font:800 25px 'Syne';letter-spacing:-.07em;margin:0 0 13px}
+.camera-wrap{background:#17131f;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;position:relative;border:2px solid var(--ink)}
+video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.camera-placeholder{color:white;text-align:center;padding:20px;font:12px 'DM Mono';line-height:1.8}.camera-placeholder strong{display:block;font:800 25px 'Syne'}
+.countdown{position:absolute;color:white;font:800 100px 'Syne';-webkit-text-stroke:2px var(--ink);text-shadow:5px 5px 0 var(--pink);display:none}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.btn{border:2px solid var(--ink);background:var(--lime);padding:11px 15px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:.15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}.btn.dark{background:var(--ink);color:white}.btn.pink{background:var(--pink)}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.hint{font:10px 'DM Mono';line-height:1.6;color:#5e5863;margin:11px 0 0}
+.output{display:flex;justify-content:center;align-items:center;min-height:330px;background:repeating-linear-gradient(45deg,#f5edf3,#f5edf3 8px,#eee5ed 8px,#eee5ed 16px);padding:15px;border:2px dashed #b5a9b7}
+canvas{max-width:100%;max-height:480px;width:auto;height:auto;display:none;border:1px solid #ddd;box-shadow:0 7px 18px #0003}
+.output-empty{text-align:center;color:#625967;font:11px 'DM Mono';line-height:1.8}
+.status{font:10px 'DM Mono';margin-top:10px;min-height:16px}
+footer{border-top:2px solid var(--ink);padding:23px 5vw;background:var(--lime);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:10px 'DM Mono';letter-spacing:.06em}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:38px}.hero-art{min-height:280px}.templates{grid-template-columns:repeat(2,1fr);gap:12px}.studio{grid-template-columns:1fr}.section-head{align-items:center}.tag{display:none}.lead{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="logo">JUST CLICK ON IT<span style="color:#ff65a3">.</span></div><div class="tag">A LITTLE BOOTH IN YOUR POCKET ✳</div></header>
+<section class="hero">
+ <div><span class="kicker">YOUR MOMENTS, YOUR RULES ✷</span><h1>Little moments,<br><span>big memories.</span></h1><p class="lead">A tiny photobooth right in your browser. Pick a frame, strike a pose, and keep the memory.</p></div>
+ <div class="hero-art"><span class="spark s1">✳</span><div class="sticker"><div class="sticker-grid"><div class="fake">♡</div><div class="fake">✿</div><div class="fake">★</div><div class="fake">☻</div></div><small>GOOD TIMES · 2026 · JUST CLICK</small></div><span class="spark s2">✷</span></div>
+</section>
+<div class="marquee"><span>✳ PICK A FRAME　✳ STRIKE A POSE　✳ MAKE A MEMORY　✳ PICK A FRAME　✳ STRIKE A POSE　✳ MAKE A MEMORY　✳ </span><span>✳ PICK A FRAME　✳ STRIKE A POSE　✳ MAKE A MEMORY　✳ PICK A FRAME　✳ STRIKE A POSE　✳ MAKE A MEMORY　✳ </span></div>
+<main>
+ <div class="section-head"><h2>01. Pick your vibe</h2><span class="step">CHOOSE A FRAME ↓</span></div>
+ <div class="templates" id="templates">
+  <button class="template active" data-theme="pop"><div class="tpl-preview" style="background:#ff65a3"><b>POP<br>STAR!</b><div class="mini"><i></i><i></i><i></i><i></i></div><small>YOU LOOK SO GOOD</small></div><div class="tpl-name"><span>01 / POP STAR</span><small>♡ GLAM</small></div></button>
+  <button class="template" data-theme="film"><div class="tpl-preview" data-style="film"><b style="color:#fff">ANALOG<br>CLUB</b><div class="mini"><i></i><i></i><i></i><i></i></div><small style="color:#fff">35MM · 001</small></div><div class="tpl-name"><span>02 / ANALOG CLUB</span><small>▣ FILM</small></div></button>
+  <button class="template" data-theme="newspaper"><div class="tpl-preview" data-style="newspaper"><b>THE<br>DAILY US</b><div class="mini"><i></i><i></i><i></i><i></i></div><small>EXTRA! EXTRA!</small></div><div class="tpl-name"><span>03 / DAILY US</span><small>✦ EDITORIAL</small></div></button>
+  <button class="template" data-theme="chrome"><div class="tpl-preview" data-style="chrome"><b>CYBER<br>ANGEL</b><div class="mini"><i></i><i></i><i></i><i></i></div><small>ONLINE FOREVER</small></div><div class="tpl-name"><span>04 / CYBER ANGEL</span><small>✧ Y2K</small></div></button>
+  <button class="template" data-theme="scrapbook"><div class="tpl-preview" data-style="scrapbook"><b>MY LITTLE<br>WORLD</b><div class="mini"><i></i><i></i><i></i><i></i></div><small>COLLECT THE MOMENTS</small></div><div class="tpl-name"><span>05 / SCRAPBOOK</span><small>✿ CRAFT</small></div></button>
+  <button class="template" data-theme="minimal"><div class="tpl-preview" data-style="minimal"><b>THE<br>USUAL.</b><div class="mini"><i></i><i></i><i></i><i></i></div><small>PHOTO CLUB 001</small></div><div class="tpl-name"><span>06 / MINIMAL</span><small>○ CLEAN</small></div></button>
+  <button class="template" data-theme="heart"><div class="tpl-preview" data-style="heart"><b>LOVE<br>BUGS ♥</b><div class="mini"><i></i><i></i><i></i><i></i></div><small>YOU + ME</small></div><div class="tpl-name"><span>07 / LOVE BUGS</span><small>♡ SWEET</small></div></button>
+  <button class="template" data-theme="ticket"><div class="tpl-preview" data-style="ticket"><b>GOOD<br>MEMORIES</b><div class="mini"><i></i><i></i><i></i><i></i></div><small>ADMIT ONE · FOREVER</small></div><div class="tpl-name"><span>08 / MEMORY TICKET</span><small>★ EVENT</small></div></button>
+  <button class="template" data-theme="pixel"><div class="tpl-preview" data-style="pixel"><b>PIXEL<br>PEOPLE</b><div class="mini"><i></i><i></i><i></i><i></i></div><small>PRESS START!</small></div><div class="tpl-name"><span>09 / PIXEL PEOPLE</span><small>▦ ARCADE</small></div></button>
+  <button class="template" data-theme="retro"><div class="tpl-preview" data-style="retro"><b>SUMMER<br>FOREVER</b><div class="mini"><i></i><i></i><i></i><i></i></div><small>HOT DAYS CLUB</small></div><div class="tpl-name"><span>10 / SUMMER CLUB</span><small>☼ RETRO</small></div></button>
+ </div>
+ <div class="studio">
+  <section class="panel"><h3>02. Get camera-ready</h3><div class="camera-wrap"><video id="video" autoplay playsinline muted style="display:none"></video><div class="camera-placeholder" id="placeholder"><strong>Ready when you are.</strong><br>Allow camera access to start.</div><div class="countdown" id="countdown">3</div></div>
+   <div class="controls"><button class="btn dark" id="startCamera">OPEN CAMERA</button><button class="btn" id="startShoot" disabled>START PHOTOBOOTH ✳</button></div>
+   <p class="hint">Your camera is only used to take these photos. Images are composed in your browser and aren't uploaded to a server.</p><div class="status" id="status">STATUS: WAITING FOR CAMERA</div>
+  </section>
+  <section class="panel"><h3>03. Your photo strip</h3><div class="output"><canvas id="result" width="900" height="1800"></canvas><div class="output-empty" id="empty">YOUR MASTERPIECE WILL<br>APPEAR HERE ✷</div></div>
+   <div class="controls"><button class="btn pink" id="download" disabled>DOWNLOAD JPG ↓</button><button class="btn" id="print" disabled>PRINT IT ↗</button><button class="btn dark" id="retake" disabled>RETAKE</button></div>
+   <p class="hint">Tip: For printing, use the browser print dialog and choose the paper size that fits your photo strip.</p>
+  </section>
+ </div>
+</main>
+<footer><span>JUST CLICK ON IT. © 2026</span><span>MADE FOR THE MOMENTS IN BETWEEN ✳</span></footer>
+<script>
+const video=document.getElementById('video'), placeholder=document.getElementById('placeholder'), canvas=document.getElementById('result'), ctx=canvas.getContext('2d');
+const startCamera=document.getElementById('startCamera'), startShoot=document.getElementById('startShoot'), countdown=document.getElementById('countdown'), statusEl=document.getElementById('status'), empty=document.getElementById('empty');
+const download=document.getElementById('download'), printBtn=document.getElementById('print'), retake=document.getElementById('retake');
+let stream=null, shots=[], selected='pop', busy=false;
+const themes={pop:{bg:'#ff65a3',ink:'#17131f',title:'POP STAR!',sub:'YOU LOOK SO GOOD',accent:'#fff8ef',style:'pop'},film:{bg:'#242424',ink:'#f7e9c9',title:'ANALOG CLUB',sub:'35MM · GOOD TIMES',accent:'#f7e9c9',style:'film'},newspaper:{bg:'#f1eee4',ink:'#17131f',title:'THE DAILY US',sub:'EXTRA! EXTRA! MEMORIES INSIDE',accent:'#17131f',style:'newspaper'},chrome:{bg:'#aeb2c7',ink:'#17131f',title:'CYBER ANGEL',sub:'ONLINE FOREVER · Y2K',accent:'#fff',style:'chrome'},scrapbook:{bg:'#f7d8e8',ink:'#5b3150',title:'MY LITTLE WORLD',sub:'COLLECT THE MOMENTS',accent:'#fff1d6',style:'scrapbook'},minimal:{bg:'#f4f0e8',ink:'#17131f',title:'THE USUAL.',sub:'PHOTO CLUB 001',accent:'#17131f',style:'minimal'},heart:{bg:'#ffb6c9',ink:'#70263f',title:'LOVE BUGS ♥',sub:'YOU + ME · ALWAYS',accent:'#fff5f6',style:'heart'},ticket:{bg:'#f6d56f',ink:'#342b1b',title:'GOOD MEMORIES',sub:'ADMIT ONE · FOREVER',accent:'#fff5d6',style:'ticket'},pixel:{bg:'#b7f3dc',ink:'#174a3d',title:'PIXEL PEOPLE',sub:'PRESS START! · PLAYER 01',accent:'#fff',style:'pixel'},retro:{bg:'#f3a16d',ink:'#4a2a24',title:'SUMMER FOREVER',sub:'HOT DAYS CLUB · 2026',accent:'#f7c96b',style:'retro'}};
+document.querySelectorAll('.template').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.template').forEach(x=>x.classList.remove('active'));btn.classList.add('active');selected=btn.dataset.theme;if(shots.length===4)renderStrip()}));
+function setStatus(t){statusEl.textContent='STATUS: '+t}
+startCamera.addEventListener('click',async()=>{
+ try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Camera access requires HTTPS and a supported browser.');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:960}},audio:false});video.srcObject=stream;video.style.display='block';placeholder.style.display='none';startShoot.disabled=false;startCamera.textContent='CAMERA READY ✓';setStatus('CAMERA CONNECTED');}
+ catch(e){setStatus(e.name==='NotAllowedError'?'CAMERA PERMISSION DENIED':e.message.toUpperCase());alert('Could not open camera. Allow camera permission in your browser and make sure the site uses HTTPS.');}
+});
+function wait(ms){return new Promise(r=>setTimeout(r,ms))}
+async function count(n){countdown.style.display='block';for(let i=n;i>0;i--){countdown.textContent=i;await wait(850)}countdown.textContent='CLICK!';await wait(350);countdown.style.display='none'}
+function capture(){const c=document.createElement('canvas');c.width=video.videoWidth||900;c.height=video.videoHeight||675;const x=c.getContext('2d');x.translate(c.width,0);x.scale(-1,1);x.drawImage(video,0,0,c.width,c.height);return c}
+startShoot.addEventListener('click',async()=>{
+ if(busy||!stream)return;busy=true;shots=[];startShoot.disabled=true;download.disabled=true;printBtn.disabled=true;retake.disabled=true;canvas.style.display='none';empty.style.display='block';
+ for(let i=0;i<4;i++){setStatus(`POSE ${i+1} OF 4 — GET READY`);await count(3);shots.push(capture());setStatus(`PHOTO ${i+1} SAVED ✓`);await wait(650)}
+ renderStrip();busy=false;startShoot.disabled=false;download.disabled=false;printBtn.disabled=false;retake.disabled=false;setStatus('YOUR PHOTO STRIP IS READY ✳');
+});
+function drawCover(img,x,y,w,h){const scale=Math.max(w/img.width,h/img.height),sw=w/scale,sh=h/scale,sx=(img.width-sw)/2,sy=(img.height-sh)/2;ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h)}
+function renderStrip(){
+ const t=themes[selected],W=900,pad=64,gap=22,photoW=W-pad*2,photoH=photoW*0.69,top=205,bottom=205;
+ canvas.width=W;canvas.height=top+bottom+photoH*4+gap*3;
+ ctx.fillStyle=t.bg;ctx.fillRect(0,0,W,canvas.height);
+ ctx.save();
+ if(t.style==='film'){
+   ctx.fillStyle=t.ink;for(let x=12;x<W;x+=65){ctx.fillRect(x,12,35,18);ctx.fillRect(x,canvas.height-30,35,18)}
+   ctx.fillStyle=t.ink;ctx.textAlign='center';ctx.font='800 60px Syne';ctx.fillText(t.title,W/2,88);ctx.font='500 22px DM Mono';ctx.fillText(t.sub,W/2,137);
+ }else if(t.style==='newspaper'){
+   ctx.strokeStyle=t.ink;ctx.lineWidth=5;ctx.strokeRect(25,25,W-50,canvas.height-50);ctx.textAlign='center';ctx.fillStyle=t.ink;ctx.font='800 65px Georgia';ctx.fillText(t.title,W/2,92);ctx.font='500 19px DM Mono';ctx.fillText('THE SPECIAL MEMORY EDITION  ·  NO. 001',W/2,132);ctx.beginPath();ctx.moveTo(65,155);ctx.lineTo(W-65,155);ctx.stroke();
+ }else if(t.style==='chrome'){
+   ctx.fillStyle='#fff';ctx.fillRect(28,28,W-56,canvas.height-56);ctx.strokeStyle=t.ink;ctx.lineWidth=5;ctx.strokeRect(28,28,W-56,canvas.height-56);ctx.textAlign='center';ctx.fillStyle=t.ink;ctx.font='800 62px Syne';ctx.fillText('✧ '+t.title+' ✧',W/2,100);ctx.font='500 20px DM Mono';ctx.fillText(t.sub,W/2,143);
+ }else if(t.style==='scrapbook'){
+   ctx.textAlign='center';ctx.fillStyle=t.ink;ctx.font='800 58px Syne';ctx.fillText(t.title,W/2,90);ctx.font='500 20px DM Mono';ctx.fillText('✿  '+t.sub+'  ✿',W/2,137);ctx.font='42px sans-serif';ctx.fillText('✂  ★  ♡  ✿',W/2,183);
+ }else if(t.style==='minimal'){
+   ctx.strokeStyle=t.ink;ctx.lineWidth=2;ctx.strokeRect(28,28,W-56,canvas.height-56);ctx.textAlign='center';ctx.fillStyle=t.ink;ctx.font='800 57px Syne';ctx.fillText(t.title,W/2,100);ctx.font='500 19px DM Mono';ctx.fillText(t.sub,W/2,145);
+ }else if(t.style==='heart'){
+   ctx.textAlign='center';ctx.fillStyle=t.ink;ctx.font='800 65px Syne';ctx.fillText(t.title,W/2,92);ctx.font='500 22px DM Mono';ctx.fillText('♡  '+t.sub+'  ♡',W/2,140);
+ }else if(t.style==='ticket'){
+   ctx.strokeStyle=t.ink;ctx.lineWidth=5;ctx.setLineDash([12,10]);ctx.strokeRect(35,25,W-70,canvas.height-50);ctx.setLineDash([]);ctx.textAlign='center';ctx.fillStyle=t.ink;ctx.font='800 58px Syne';ctx.fillText(t.title,W/2,92);ctx.font='500 20px DM Mono';ctx.fillText('ADMIT ONE  /  MEMORY PASS',W/2,140);
+ }else if(t.style==='pixel'){
+   ctx.textAlign='center';ctx.fillStyle=t.ink;ctx.font='800 60px Syne';ctx.fillText('▦ '+t.title+' ▦',W/2,92);ctx.font='500 21px DM Mono';ctx.fillText(t.sub,W/2,140);
+ }else if(t.style==='retro'){
+   ctx.textAlign='center';ctx.fillStyle=t.ink;ctx.font='800 60px Syne';ctx.fillText('☼ '+t.title+' ☼',W/2,92);ctx.font='500 21px DM Mono';ctx.fillText(t.sub,W/2,140);ctx.fillRect(260,160,380,5);
+ }else{
+   ctx.fillStyle=t.ink;ctx.textAlign='center';ctx.font='800 65px Syne, sans-serif';ctx.fillText(t.title,W/2,83);ctx.font='500 23px DM Mono, monospace';ctx.fillText('✳  '+t.sub+'  ✳',W/2,128);ctx.fillStyle=t.accent;ctx.fillRect(250,151,400,4);
+ }
+ ctx.restore();
+ shots.forEach((shot,i)=>{
+   const y=top+i*(photoH+gap);ctx.save();
+   if(t.style==='film'){
+     ctx.fillStyle=t.ink;ctx.fillRect(pad-15,y-12,photoW+30,photoH+24);ctx.fillStyle='#111';ctx.fillRect(pad-7,y-5,photoW+14,photoH+10);
+   }else if(t.style==='scrapbook'){
+     ctx.translate(W/2,y+photoH/2);ctx.rotate((i%2===0?-1:1)*.018);ctx.fillStyle='#fffdf7';ctx.fillRect(-photoW/2-17,-photoH/2-17,photoW+34,photoH+34);ctx.fillStyle='#e9a8c8';ctx.fillRect(-45,-photoH/2-24,90,17);ctx.translate(-W/2,-y-photoH/2);
+   }else if(t.style==='ticket'){
+     ctx.fillStyle=t.ink;ctx.fillRect(pad-10,y-10,photoW+20,photoH+20);ctx.fillStyle=t.bg;ctx.fillRect(pad-5,y-5,photoW+10,photoH+10);
+   }else if(t.style==='minimal'){
+     ctx.strokeStyle=t.ink;ctx.lineWidth=3;ctx.strokeRect(pad-5,y-5,photoW+10,photoH+10);
+   }else{
+     ctx.fillStyle=t.ink;ctx.fillRect(pad-10,y-10,photoW+20,photoH+20);ctx.fillStyle='#fff';ctx.fillRect(pad-5,y-5,photoW+10,photoH+10);
+   }
+   drawCover(shot,pad,y,photoW,photoH);ctx.restore();
+   ctx.fillStyle=t.ink;ctx.textAlign='left';ctx.font='800 23px Syne';ctx.fillText(t.style==='pixel'?'▶ 0'+(i+1):'0'+(i+1),pad+12,y+photoH-14);
+   ctx.textAlign='right';ctx.font='500 17px DM Mono';ctx.fillText(t.style==='film'?'FRAME '+(i+1):'CLICK!',W-pad-12,y+photoH-14);
+ });
+ ctx.textAlign='center';ctx.fillStyle=t.ink;ctx.font='800 31px Syne';ctx.fillText(t.style==='ticket'?'THIS PASS IS NON-TRANSFERABLE':'GOOD TIMES, KEEP FOREVER.',W/2,canvas.height-105);
+ ctx.font='500 19px DM Mono';ctx.fillText(t.style==='newspaper'?'ALL THE MOMENTS THAT MADE THE FRONT PAGE':'A LITTLE MEMORY MADE WITH LOVE  ♥',W/2,canvas.height-65);
+ ctx.font='800 35px Syne';ctx.fillText(t.style==='film'?'▣     ▣     ▣':'✳     ★     ✳',W/2,canvas.height-22);
+ canvas.style.display='block';empty.style.display='none';
+}
+download.addEventListener('click',()=>{const a=document.createElement('a');a.download='just-click-on-it-photostrip.jpg';a.href=canvas.toDataURL('image/jpeg',.95);a.click()});
+printBtn.addEventListener('click',()=>{const data=canvas.toDataURL('image/png');const w=window.open('','_blank');if(!w){alert('Allow pop-ups to print your photo strip.');return}w.document.write(`<html><head><title>Print photostrip</title><style>@page{margin:8mm}body{margin:0;text-align:center}img{height:260mm;max-width:100%;object-fit:contain}</style></head><body><img src="${data}" onload="window.print()"></body></html>`);w.document.close()});
+retake.addEventListener('click',()=>{shots=[];canvas.style.display='none';empty.style.display='block';download.disabled=true;printBtn.disabled=true;retake.disabled=true;setStatus('READY FOR ANOTHER ROUND')});
+window.addEventListener('beforeunload',()=>stream?.getTracks().forEach(t=>t.stop()));
+</script>
+</body></html>
